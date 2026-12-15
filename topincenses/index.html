@@ -107,6 +107,7 @@ header .w.colnav{height:auto;gap:8px;overflow-x:auto;scrollbar-width:none;paddin
 .perks b{display:block;color:var(--gold);font-size:14px}
 .shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .shelf .card{flex:0 0 calc(50% - 22px);scroll-snap-align:start}
+.sw{position:relative}.nx{position:absolute;top:34%;z-index:3;width:42px;height:42px;border-radius:50%;background:#140f0ce6;border:1px solid var(--gold);color:var(--gold);font-size:26px;line-height:1}.nx.r{inset-inline-start:-6px}.nx.l{inset-inline-end:-6px}
 .arrows{display:none;gap:8px}.arrows button{border:1px solid var(--line);border-radius:50%;width:36px;height:36px}
 .insta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .insta .ph{aspect-ratio:1;border-radius:12px}
@@ -172,8 +173,8 @@ const TERMS=['خمرة','صندل','شاف العرايس','دلكة','مستك�
 let tab='best';
 const offers=p=>sale(p);
 const TABS=[['best','الأكثر مبيعاً',()=>D.pop.map(i=>by[i])],['new','وصل حديثاً',()=>P.slice().sort((x,y)=>y.id-x.id)],['featured','المميزة',()=>(D.feat||[]).map(i=>by[i])],['offers','عروض الشهر',()=>P.filter(offers)]].filter(t=>t[2]().filter(avail).length);
-const shelfOf=(id,l)=>`<div class="shelf" id="${id}">${l.map(card).join('')}</div>`;
-const arrows=id=>`<span class="arrows"><button data-sh="${id}" data-dir="1" aria-label="السابق">›</button><button data-sh="${id}" data-dir="-1" aria-label="التالي">‹</button></span>`;
+const shelfOf=(id,l)=>`<div class="sw"><button class="nx r" data-sh="${id}" data-dir="1" aria-label="السابق">›</button><div class="shelf" id="${id}">${l.map(card).join('')}</div><button class="nx l" data-sh="${id}" data-dir="-1" aria-label="التالي">‹</button></div>`;
+const arrows=()=>'';
 const tabList=()=>TABS.find(t=>t[0]===tab)[2]().filter(avail).slice(0,12);
 function home(){const h=by[13464];return `
 <div class="hero"><div><h1>أصالة سودانية<br><span style="color:var(--gold)">وفخامة تستحقها</span></h1><p>خمرة وبخور ودلكة وعطور، تصلك من دبي إلى أغلب دول العالم.</p><div class="row"><a class="btn" href="#shop">تسوّق الآن</a><a class="btn alt" href="#finder">اكتشف ريحتك</a></div><div class="quick"><span>الأكثر بحثاً:</span>${TERMS.map(t=>`<button data-go="${t}">${t}</button>`).join('')}</div></div><a href="#p-${h.id}">${pic(h.i[0],h.n,false)}</a></div>
@@ -279,6 +280,11 @@ if(e.target.id!=='co')return;const o=$('#out');
 if(info.name.trim().length<2||info.phone.replace(/\D/g,'').length<7||!info.country.trim()||info.addr.trim().length<4){o.innerHTML='<p class="err" role="alert">أكمل الاسم ورقم الهاتف والدولة والعنوان.</p>';return}
 o.innerHTML=`<p style="margin-bottom:10px;white-space:pre-line" class="panel">${esc(message())}</p><p style="margin-bottom:12px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/971562214460?text=${encodeURIComponent(message())}">إرسال على واتساب</a></p>`});
 addEventListener('hashchange',render);render();
+let hold=0;['pointerdown','wheel','focusin'].forEach(n=>document.addEventListener(n,()=>hold=Date.now()+6000,{passive:true}));
+document.addEventListener('pointerover',e=>{if(e.target.closest&&e.target.closest('.sw'))hold=Date.now()+4000});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(Date.now()<hold||document.hidden)return;
+$$('.shelf').forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const max=e.scrollWidth-e.clientWidth,pos=Math.abs(e.scrollLeft),c=e.firstElementChild;
+if(pos>=max-4)e.scrollTo({left:0,behavior:'smooth'});else e.scrollBy({left:-(c.offsetWidth+12),behavior:'smooth'})})},3500);
 </script>
 </body>
 </html>
