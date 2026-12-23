@@ -49,6 +49,19 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 #road:before{content:"";position:absolute;left:13px;top:10px;bottom:10px;border-left:2px dashed #596273}
 #mini{position:absolute;left:-2px;top:0;width:32px;height:62px;will-change:transform;filter:drop-shadow(0 3px 4px #000)}
 h2{font-weight:900}footer{font-size:12px;color:var(--mut);padding-top:10px;padding-bottom:20px}
+@media(min-width:900px){
+main,header,footer{max-width:none;padding-left:64px;padding-right:32px}
+.hero{height:clamp(520px,calc(100svh - 150px),860px)}
+.hero>img{right:auto;left:0;width:56%;object-position:center 70%;-webkit-mask:linear-gradient(to left,#0000,#000 28%);mask:linear-gradient(to left,#0000,#000 28%)}
+html[lang=en] .hero>img{left:auto;right:0;-webkit-mask:linear-gradient(to right,#0000,#000 28%);mask:linear-gradient(to right,#0000,#000 28%)}
+.hero{background:#121110}
+.hero .top,.hero .bot{inset-inline-start:0;inset-inline-end:auto;width:44%;background:none;padding:40px}
+.hero .top{top:4%}.hero .bot{bottom:2%}
+h1{font-size:clamp(40px,4vw,62px)}h1 em{display:block}.sub{font-size:19px}
+#services .grid{grid-template-columns:repeat(4,1fr)}
+.cmp{max-width:900px;margin:0 auto}
+form{max-width:720px}
+}
 </style></head><body>
 <div class="note"><span class="ar">نموذج تصوري من HyperSite Studio وليس الموقع الرسمي للمركز</span><span class="en">Concept demo by HyperSite Studio, not the official website</span></div>
 <div id="road" aria-hidden="true"><img id="mini" src="img/mini.webp" width="120" height="234" alt=""></div>
