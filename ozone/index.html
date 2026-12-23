@@ -58,9 +58,17 @@ html[lang=en] .hero>img{left:auto;right:0;-webkit-mask:linear-gradient(to right,
 .hero .top,.hero .bot{inset-inline-start:0;inset-inline-end:auto;width:44%;background:none;padding:40px}
 .hero .top{top:4%}.hero .bot{bottom:2%}
 h1{font-size:clamp(40px,4vw,62px)}h1 em{display:block}.sub{font-size:19px}
-#services .grid{grid-template-columns:repeat(4,1fr)}
+#services .grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .cmp{max-width:900px;margin:0 auto}
-form{max-width:720px}
+form{max-width:none;grid-template-columns:repeat(4,1fr);padding:24px}
+form>button,form>p,form>.btn{grid-column:1/-1}
+#book~section>.card{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding:24px}
+#book~section>.card>*{grid-column:1}
+#book~section>.card>a{grid-column:2;grid-row:1/span 6;margin:0;padding:14px 32px}
+#book~section:last-of-type{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+#book~section:last-of-type>h2{grid-column:1/-1;margin:0}
+.cmp~p{text-align:center}
+section:has(>.cmp)>h2{text-align:center}
 }
 </style></head><body>
 <div class="note"><span class="ar">نموذج تصوري من HyperSite Studio وليس الموقع الرسمي للمركز</span><span class="en">Concept demo by HyperSite Studio, not the official website</span></div>
