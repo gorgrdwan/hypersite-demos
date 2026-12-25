@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صالون الحلاقة — نموذج صفحة حجز</title>
+<meta name="description" content="نموذج صفحة حجز لصالون حلاقة رجالي: الخدمات والأسعار والمدة، واختيار الحلاق والموعد، والطلب يصل جاهزاً على واتساب.">
+<meta name="theme-color" content="#121212">
+<link rel="canonical" href="https://gorgrdwan.github.io/hypersite-demos/barbershop/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="صالون الحلاقة — نموذج صفحة حجز">
+<meta property="og:description" content="الزبون يختار الخدمة والحلاق والموعد، ويصلك الطلب جاهزاً على واتساب.">
+<meta property="og:image" content="https://gorgrdwan.github.io/hypersite-demos/barbershop/img/hero.webp">
+<meta property="og:url" content="https://gorgrdwan.github.io/hypersite-demos/barbershop/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A227; --gold-soft:#E8C766;
+  --bg:#121212; --surface:#1C1C1C; --line:#2A2A2A;
+  --text:#F5F5F5; --muted:#9A9A9A;
+  --dock:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--text);
+  line-height:1.7;overflow-x:hidden;
+  padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom));
+}
+img{display:block;max-width:100%}
+.en{display:none}
+html[lang=en] .ar{display:none}
+html[lang=en] .en{display:inline}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+
+/* ——— الترويسة ——— */
+.top{
+  position:sticky;top:0;z-index:40;background:rgba(18,18,18,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px}
+.brand .mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold),#8c6f15);color:#121212;
+  font-size:15px;font-weight:900
+}
+.lang{
+  background:none;border:1px solid var(--line);color:var(--muted);
+  font-family:inherit;font-size:13px;font-weight:700;
+  padding:6px 13px;border-radius:999px;cursor:pointer
+}
+.lang:active{background:var(--surface)}
+
+/* ——— الواجهة ——— */
+.hero{position:relative;min-height:66vh;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(18,18,18,.35) 0%,rgba(18,18,18,.82) 62%,var(--bg) 100%)
+}
+.hero .wrap{position:relative;z-index:2;padding-bottom:30px;padding-top:70px}
+.kicker{
+  color:var(--gold);font-weight:700;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:10px
+}
+h1{font-size:clamp(28px,8.5vw,40px);font-weight:900;line-height:1.22;margin-bottom:12px}
+.sub{color:var(--muted);font-size:15.5px;margin-bottom:20px;max-width:30rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:14px 24px;border-radius:13px;font-weight:700;font-size:15px;
+  text-decoration:none;border:0;cursor:pointer;font-family:inherit;
+  background:var(--gold);color:#121212;flex:1;min-width:140px
+}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+
+/* ——— الأقسام ——— */
+section{padding:46px 0}
+h2{font-size:23px;font-weight:900;margin-bottom:6px}
+.lead{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+
+/* ——— الخدمات ——— */
+.svc{display:flex;flex-direction:column;gap:11px}
+.card{
+  display:flex;gap:13px;align-items:center;background:var(--surface);
+  border:1px solid var(--line);border-radius:15px;padding:11px;position:relative;overflow:hidden
+}
+.card img{width:74px;height:74px;border-radius:11px;object-fit:cover;flex:0 0 auto}
+.card .info{flex:1;min-width:0}
+.card h3{font-size:15.5px;font-weight:700;margin-bottom:2px}
+.card p{color:var(--muted);font-size:13px;line-height:1.5}
+.meta{display:flex;align-items:baseline;gap:7px;margin-top:5px}
+.price{color:var(--gold);font-weight:900;font-size:16px;white-space:nowrap}
+.dur{color:var(--muted);font-size:12.5px}
+.tag{
+  position:absolute;inset-inline-start:0;top:0;
+  background:var(--gold);color:#121212;font-size:10.5px;font-weight:900;
+  padding:3px 11px;border-end-end-radius:9px
+}
+.card.pick{border-color:var(--gold)}
+
+/* ——— الشريط ——— */
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feat div{text-align:center;padding:4px}
+.feat b{display:block;color:var(--gold);font-size:21px;font-weight:900}
+.feat span{color:var(--muted);font-size:12.5px}
+
+/* ——— الحلاقون ——— */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.team figure{text-align:center}
+.team img{
+  width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;
+  border:1px solid var(--line);margin-bottom:7px
+}
+.team figcaption{font-size:13px;font-weight:700}
+.team small{color:var(--muted);font-size:11.5px;display:block}
+
+/* ——— الحجز ——— */
+.form{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:17px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--muted)}
+.field{margin-bottom:14px}
+select,input{
+  width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);
+  font-family:inherit;font-size:15px;padding:13px;border-radius:11px;appearance:none
+}
+select:focus,input:focus{outline:2px solid var(--gold);outline-offset:-2px;border-color:transparent}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.total{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px dashed var(--line);margin-top:4px;padding-top:14px;margin-bottom:14px
+}
+.total span{color:var(--muted);font-size:13.5px}
+.total b{color:var(--gold);font-size:21px;font-weight:900}
+.note{color:var(--muted);font-size:12px;text-align:center;margin-top:11px;line-height:1.6}
+
+/* ——— الولاء ——— */
+.loyal{
+  background:linear-gradient(135deg,rgba(201,162,39,.14),rgba(201,162,39,.04));
+  border:1px solid rgba(201,162,39,.3);border-radius:15px;padding:16px;text-align:center
+}
+.loyal b{color:var(--gold);display:block;font-size:15.5px;margin-bottom:4px}
+.loyal p{color:var(--muted);font-size:13.5px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:11px}
+.dots i{width:13px;height:13px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+
+/* ——— التذييل ——— */
+footer{padding:34px 0 24px;text-align:center;border-top:1px solid var(--line)}
+footer p{color:var(--muted);font-size:13px;margin-bottom:5px}
+footer a{color:var(--gold);text-decoration:none;font-weight:700}
+
+/* ——— الشريط السفلي ——— */
+.dock{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;display:flex;gap:9px;
+  padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  background:rgba(18,18,18,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line)
+}
+.dock .btn{padding:13px 16px;font-size:14.5px}
+
+@media(min-width:620px){
+  .svc{display:grid;grid-template-columns:1fr 1fr}
+  .feat{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark">✂</span><span class="ar">صالون الحلاقة</span><span class="en">Barber Studio</span></div>
+    <button class="lang" id="lang">English</button>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="img/hero.webp" alt="" fetchpriority="high" width="1200" height="800">
+  <div class="wrap">
+    <p class="kicker"><span class="ar">حجز في أقل من دقيقة</span><span class="en">Book in under a minute</span></p>
+    <h1><span class="ar">احجز دورك،<br>ولا تنتظر في المحل</span><span class="en">Book your chair,<br>skip the wait</span></h1>
+    <p class="sub"><span class="ar">اختر الخدمة والحلاق والوقت المناسب لك، ويصلنا طلبك مباشرة. الدفع في المحل.</span><span class="en">Pick your service, your barber and a time that suits you. Pay at the shop.</span></p>
+    <div class="cta">
+      <a class="btn" href="#book"><span class="ar">احجز موعدك</span><span class="en">Book now</span></a>
+      <a class="btn alt" href="#services"><span class="ar">الأسعار</span><span class="en">Prices</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2><span class="ar">الخدمات والأسعار</span><span class="en">Services and prices</span></h2>
+    <p class="lead"><span class="ar">كل خدمة بمدّتها، فتعرف متى تخرج قبل أن تدخل.</span><span class="en">Every service shows its length, so you know when you will be out.</span></p>
+    <div class="svc">
+      <article class="card">
+        <img src="img/s1.webp" alt="" width="150" height="150" loading="lazy">
+        <div class="info">
+          <h3><span class="ar">قص شعر</span><span class="en">Haircut</span></h3>
+          <p><span class="ar">قص وتصفيف حسب الطلب مع غسيل سريع</span><span class="en">Cut and styling with a quick wash</span></p>
+          <div class="meta"><span class="price">50 <span class="ar">درهم</span><span class="en">AED</span></span><span class="dur">· 30 <span class="ar">دقيقة</span><span class="en">min</span></span></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="img/s2.webp" alt="" width="150" height="150" loading="lazy">
+        <div class="info">
+          <h3><span class="ar">حلاقة ذقن</span><span class="en">Beard trim</span></h3>
+          <p><span class="ar">تحديد وتشذيب الذقن مع زيت مرطّب</span><span class="en">Shaping and trimming with beard oil</span></p>
+          <div class="meta"><span class="price">30 <span class="ar">درهم</span><span class="en">AED</span></span><span class="dur">· 20 <span class="ar">دقيقة</span><span class="en">min</span></span></div>
+        </div>
+      </article>
+      <article class="card">
+        <span class="tag"><span class="ar">الأكثر طلباً</span><span class="en">Most booked</span></span>
+        <img src="img/s3.webp" alt="" width="150" height="150" loading="lazy">
+        <div class="info">
+          <h3><span class="ar">شعر + ذقن</span><span class="en">Hair &amp; beard</span></h3>
+          <p><span class="ar">الباقة الكاملة، وأوفر من حجزهما منفصلين</span><span class="en">The full package, cheaper than booking both</span></p>
+          <div class="meta"><span class="price">70 <span class="ar">درهم</span><span class="en">AED</span></span><span class="dur">· 45 <span class="ar">دقيقة</span><span class="en">min</span></span></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="img/s4.webp" alt="" width="150" height="150" loading="lazy">
+        <div class="info">
+          <h3><span class="ar">حلاقة أطفال</span><span class="en">Kids haircut</span></h3>
+          <p><span class="ar">قص هادئ للأطفال دون 12 سنة</span><span class="en">A calm cut for under-12s</span></p>
+          <div class="meta"><span class="price">35 <span class="ar">درهم</span><span class="en">AED</span></span><span class="dur">· 25 <span class="ar">دقيقة</span><span class="en">min</span></span></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="img/s5.webp" alt="" width="150" height="150" loading="lazy">
+        <div class="info">
+          <h3><span class="ar">تنظيف بشرة وماسك</span><span class="en">Facial &amp; mask</span></h3>
+          <p><span class="ar">تنظيف عميق وماسك مهدّئ للبشرة</span><span class="en">Deep cleanse with a soothing mask</span></p>
+          <div class="meta"><span class="price">90 <span class="ar">درهم</span><span class="en">AED</span></span><span class="dur">· 40 <span class="ar">دقيقة</span><span class="en">min</span></span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="feat">
+      <div><b>7</b><span class="ar">أيام في الأسبوع</span><span class="en">days a week</span></div>
+      <div><b>3</b><span class="ar">حلاقين</span><span class="en">barbers</span></div>
+      <div><b>10–22</b><span class="ar">ساعات الدوام</span><span class="en">opening hours</span></div>
+      <div><b>6+1</b><span class="ar">زيارات وحلاقة مجاناً</span><span class="en">visits, one free</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ar">حلاقونا</span><span class="en">Our barbers</span></h2>
+    <p class="lead"><span class="ar">اختر من تريد، أو دعها لنا ونعطيك أقرب موعد.</span><span class="en">Pick who you want, or let us give you the soonest slot.</span></p>
+    <div class="team">
+      <figure>
+        <img src="img/b1.webp" alt="" width="200" height="200" loading="lazy">
+        <figcaption><span class="ar">سالم</span><span class="en">Salem</span></figcaption>
+        <small><span class="ar">قص كلاسيكي</span><span class="en">Classic cuts</span></small>
+      </figure>
+      <figure>
+        <img src="img/b2.webp" alt="" width="200" height="200" loading="lazy">
+        <figcaption><span class="ar">يوسف</span><span class="en">Youssef</span></figcaption>
+        <small><span class="ar">تحديد الذقن</span><span class="en">Beard work</span></small>
+      </figure>
+      <figure>
+        <img src="img/b3.webp" alt="" width="200" height="200" loading="lazy">
+        <figcaption><span class="ar">راجيش</span><span class="en">Rajesh</span></figcaption>
+        <small><span class="ar">قص عصري</span><span class="en">Modern fades</span></small>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2><span class="ar">احجز موعدك</span><span class="en">Book your appointment</span></h2>
+    <p class="lead"><span class="ar">املأ الحقول، ويفتح لك واتساب بالطلب جاهزاً.</span><span class="en">Fill this in and WhatsApp opens with your request ready.</span></p>
+
+    <div class="form">
+      <div class="field">
+        <label for="s"><span class="ar">الخدمة</span><span class="en">Service</span></label>
+        <select id="s"></select>
+      </div>
+      <div class="field">
+        <label for="b"><span class="ar">الحلاق</span><span class="en">Barber</span></label>
+        <select id="b"></select>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="d"><span class="ar">اليوم</span><span class="en">Day</span></label>
+          <input type="date" id="d">
+        </div>
+        <div class="field">
+          <label for="h"><span class="ar">الوقت</span><span class="en">Time</span></label>
+          <select id="h"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="n"><span class="ar">الاسم</span><span class="en">Name</span></label>
+        <input id="n" type="text" autocomplete="name" placeholder="—">
+      </div>
+
+      <div class="total">
+        <span><span class="ar">الإجمالي · المدة</span><span class="en">Total · duration</span></span>
+        <b id="tot">—</b>
+      </div>
+
+      <a class="btn" id="send" target="_blank" rel="noopener">
+        <span class="ar">إرسال الطلب على واتساب</span><span class="en">Send on WhatsApp</span>
+      </a>
+      <p class="note">
+        <span class="ar">الدفع في المحل — لا دفع إلكتروني.</span>
+        <span class="en">Pay at the shop — no online payment.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="loyal">
+      <b><span class="ar">بطاقة الولاء</span><span class="en">Loyalty card</span></b>
+      <p><span class="ar">كل 6 زيارات، السابعة علينا. تُحتسب الزيارة بعد حضورك.</span><span class="en">Every 6 visits, the 7th is on us. Counted after you show up.</span></p>
+      <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><span class="ar">مفتوح يومياً من 10 صباحاً حتى 10 مساءً</span><span class="en">Open daily, 10am to 10pm</span></p>
+    <p><a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=barber+shop+Ras+Al+Khaimah" target="_blank" rel="noopener"><span class="ar">الموقع على الخريطة</span><span class="en">Find us on the map</span></a></p>
+    <p style="margin-top:14px;font-size:11.5px;opacity:.65">
+      <span class="ar">هذه صفحة نموذجية — الصور والأسماء توضيحية.</span>
+      <span class="en">This is a demo page — images and names are placeholders.</span>
+    </p>
+  </div>
+</footer>
+
+<nav class="dock">
+  <a class="btn" id="wa" target="_blank" rel="noopener"><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+  <a class="btn alt" href="tel:+971522024715"><span class="ar">اتصال</span><span class="en">Call</span></a>
+</nav>
+
+<script>
+const $=i=>document.getElementById(i), R=document.documentElement, N="971522024715";
+
+/* الخدمة: [عربي، إنجليزي، السعر بالدرهم، المدة بالدقائق] */
+const SVC={
+  cut:["قص شعر","Haircut",50,30],
+  beard:["حلاقة ذقن","Beard trim",30,20],
+  both:["شعر + ذقن","Hair & beard",70,45],
+  kids:["حلاقة أطفال","Kids haircut",35,25],
+  facial:["تنظيف بشرة وماسك","Facial & mask",90,40]
+};
+const BARB={
+  any:["أقرب حلاق متاح","Any available barber"],
+  salem:["سالم","Salem"],
+  youssef:["يوسف","Youssef"],
+  rajesh:["راجيش","Rajesh"]
+};
+let L="ar";
+
+function fillSvc(){
+  const e=$("s"), v=e.value; e.innerHTML="";
+  for(const k in SVC){
+    const s=SVC[k];
+    e.add(new Option(`${s[L=="ar"?0:1]} — ${s[2]} ${L=="ar"?"درهم":"AED"}`,k));
+  }
+  if(v) e.value=v;
+}
+function fillBarb(){
+  const e=$("b"), v=e.value; e.innerHTML="";
+  for(const k in BARB) e.add(new Option(BARB[k][L=="ar"?0:1],k));
+  if(v) e.value=v;
+}
+
+/* المواعيد: 10 ص – 10 م، وآخر موعد يترك وقتاً لإنهاء الخدمة */
+function slots(){
+  const e=$("h"), v=e.value, dur=SVC[$("s").value][3];
+  const out=[];
+  for(let m=10*60; m+dur<=22*60; m+=30){
+    out.push(String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));
+  }
+  e.innerHTML=""; out.forEach(x=>e.add(new Option(x,x)));
+  if(out.includes(v)) e.value=v;
+}
+
+function total(){
+  const s=SVC[$("s").value];
+  $("tot").textContent = L=="ar"
+    ? `${s[2]} درهم · ${s[3]} دقيقة`
+    : `${s[2]} AED · ${s[3]} min`;
+}
+
+function link(m){return "https://wa.me/"+N+"?text="+encodeURIComponent(m)}
+
+function msg(){
+  const s=SVC[$("s").value], b=BARB[$("b").value];
+  const d=$("d").value, h=$("h").value, n=$("n").value.trim();
+  if(L=="ar"){
+    return "مرحباً، أريد حجز موعد.\n"
+      + "الخدمة: "+s[0]+"\n"
+      + "الحلاق: "+b[0]+"\n"
+      + (d?"اليوم: "+d+"\n":"")
+      + (h?"الوقت: "+h+"\n":"")
+      + (n?"الاسم: "+n+"\n":"")
+      + "الإجمالي: "+s[2]+" درهم · "+s[3]+" دقيقة";
+  }
+  return "Hello, I would like to book an appointment.\n"
+    + "Service: "+s[1]+"\n"
+    + "Barber: "+b[1]+"\n"
+    + (d?"Day: "+d+"\n":"")
+    + (h?"Time: "+h+"\n":"")
+    + (n?"Name: "+n+"\n":"")
+    + "Total: "+s[2]+" AED · "+s[3]+" min";
+}
+
+function refresh(){
+  total(); slots();
+  $("send").href=link(msg());
+  $("wa").href=link(L=="ar"?"مرحباً، أريد الاستفسار عن المواعيد.":"Hello, I would like to ask about availability.");
+}
+
+function setLang(l){
+  L=l; R.lang=l; R.dir = l=="ar" ? "rtl" : "ltr";
+  $("lang").textContent = l=="ar" ? "English" : "العربية";
+  document.title = l=="ar" ? "صالون الحلاقة — نموذج صفحة حجز" : "Barber Studio — booking page demo";
+  fillSvc(); fillBarb(); refresh();
+  try{localStorage.setItem("lg",l)}catch(e){}
+}
+
+$("lang").onclick=()=>setLang(L=="ar"?"en":"ar");
+["s","b","d","h","n"].forEach(id=>{
+  $(id).addEventListener("change",refresh);
+  $(id).addEventListener("input",refresh);
+});
+
+/* اليوم كأقرب موعد، ولا يُقبل تاريخ مضى */
+(function init(){
+  const t=new Date(), p=n=>String(n).padStart(2,"0");
+  const today=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
+  $("d").value=today; $("d").min=today;
+  let l="ar"; try{l=localStorage.getItem("lg")||"ar"}catch(e){}
+  setLang(l);
+})();
+</script>
+</body>
+</html>
