@@ -131,6 +131,25 @@ select,input{
 select:focus,input:focus{outline:2px solid var(--gold);outline-offset:-2px;border-color:transparent}
 input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+/* اختيار عدّة خدمات */
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.opt{
+  display:flex;align-items:center;gap:11px;background:var(--bg);
+  border:1px solid var(--line);border-radius:11px;padding:12px;cursor:pointer;
+  user-select:none;transition:border-color .15s,background .15s
+}
+.opt .box{
+  width:21px;height:21px;border-radius:6px;border:1.5px solid var(--line);
+  flex:0 0 auto;display:grid;place-items:center;font-size:13px;
+  color:#121212;font-weight:900;line-height:1
+}
+.opt .nm{flex:1;min-width:0;font-size:14.5px;font-weight:700}
+.opt .pr{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.opt.on{border-color:var(--gold);background:rgba(201,162,39,.08)}
+.opt.on .box{background:var(--gold);border-color:var(--gold)}
+.opt.on .pr{color:var(--gold)}
+.opt:active{transform:scale(.995)}
+
 .total{
   display:flex;justify-content:space-between;align-items:center;
   border-top:1px dashed var(--line);margin-top:4px;padding-top:14px;margin-bottom:14px
@@ -280,13 +299,11 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <section id="book">
   <div class="wrap">
     <h2><span class="ar">احجز موعدك</span><span class="en">Book your appointment</span></h2>
-    <p class="lead"><span class="ar">املأ الحقول، ويفتح لك واتساب بالطلب جاهزاً.</span><span class="en">Fill this in and WhatsApp opens with your request ready.</span></p>
+    <p class="lead"><span class="ar">اختر خدمة أو أكثر، ويفتح لك واتساب بالطلب جاهزاً.</span><span class="en">Pick one service or several, and WhatsApp opens with your request ready.</span></p>
 
     <div class="form">
-      <div class="field">
-        <label for="s"><span class="ar">الخدمة</span><span class="en">Service</span></label>
-        <select id="s"></select>
-      </div>
+      <label><span class="ar">الخدمات — اختر ما تشاء</span><span class="en">Services — pick any</span></label>
+      <div class="opts" id="opts"></div>
       <div class="field">
         <label for="b"><span class="ar">الحلاق</span><span class="en">Barber</span></label>
         <select id="b"></select>
@@ -367,13 +384,35 @@ const BARB={
 };
 let L="ar";
 
+/* الخدمات المختارة — عدّة خدمات في موعد واحد، كما في التطبيق نفسه */
+const SEL=new Set(["cut"]);
+
 function fillSvc(){
-  const e=$("s"), v=e.value; e.innerHTML="";
+  const box=$("opts"); box.innerHTML="";
   for(const k in SVC){
-    const s=SVC[k];
-    e.add(new Option(`${s[L=="ar"?0:1]} — ${s[2]} ${L=="ar"?"درهم":"AED"}`,k));
+    const s=SVC[k], on=SEL.has(k);
+    const row=document.createElement("div");
+    row.className="opt"+(on?" on":"");
+    row.setAttribute("role","checkbox");
+    row.setAttribute("tabindex","0");
+    row.setAttribute("aria-checked",on?"true":"false");
+    row.dataset.k=k;
+    row.innerHTML=
+      '<span class="box">'+(on?"✓":"")+'</span>'
+      +'<span class="nm">'+s[L=="ar"?0:1]+'</span>'
+      +'<span class="pr">'+s[2]+" "+(L=="ar"?"درهم":"AED")+" · "+s[3]+" "+(L=="ar"?"د":"min")+'</span>';
+    const flip=()=>{ SEL.has(k)?SEL.delete(k):SEL.add(k); fillSvc(); refresh(); };
+    row.onclick=flip;
+    row.onkeydown=ev=>{ if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();flip()} };
+    box.appendChild(row);
   }
-  if(v) e.value=v;
+}
+
+/* مجموع السعر والمدّة */
+function sums(){
+  let price=0, dur=0;
+  for(const k of SEL){ price+=SVC[k][2]; dur+=SVC[k][3]; }
+  return {price,dur,n:SEL.size};
 }
 function fillBarb(){
   const e=$("b"), v=e.value; e.innerHTML="";
@@ -381,50 +420,67 @@ function fillBarb(){
   if(v) e.value=v;
 }
 
-/* المواعيد: 10 ص – 10 م، وآخر موعد يترك وقتاً لإنهاء الخدمة */
+/* المواعيد: 10 ص – 10 م، وآخر موعد يترك وقتاً لإنهاء الخدمات كلها */
 function slots(){
-  const e=$("h"), v=e.value, dur=SVC[$("s").value][3];
+  const e=$("h"), v=e.value, dur=sums().dur;
   const out=[];
-  for(let m=10*60; m+dur<=22*60; m+=30){
-    out.push(String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));
+  if(dur>0){
+    for(let m=10*60; m+dur<=22*60; m+=30){
+      out.push(String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));
+    }
   }
-  e.innerHTML=""; out.forEach(x=>e.add(new Option(x,x)));
-  if(out.includes(v)) e.value=v;
+  e.innerHTML="";
+  if(!out.length){
+    e.add(new Option(L=="ar"?"—":"—",""));
+  } else {
+    out.forEach(x=>e.add(new Option(x,x)));
+    if(out.includes(v)) e.value=v;
+  }
 }
 
 function total(){
-  const s=SVC[$("s").value];
+  const {price,dur,n}=sums();
+  if(!n){ $("tot").textContent = L=="ar" ? "اختر خدمة" : "Pick a service"; return; }
   $("tot").textContent = L=="ar"
-    ? `${s[2]} درهم · ${s[3]} دقيقة`
-    : `${s[2]} AED · ${s[3]} min`;
+    ? `${price} درهم · ${dur} دقيقة`
+    : `${price} AED · ${dur} min`;
 }
 
 function link(m){return "https://wa.me/"+N+"?text="+encodeURIComponent(m)}
 
 function msg(){
-  const s=SVC[$("s").value], b=BARB[$("b").value];
+  const b=BARB[$("b").value], {price,dur,n:cnt}=sums();
   const d=$("d").value, h=$("h").value, n=$("n").value.trim();
+  const list=[...SEL].map(k=>"• "+SVC[k][L=="ar"?0:1]+" ("+SVC[k][2]+(L=="ar"?" درهم":" AED")+")").join("\n");
+
   if(L=="ar"){
+    if(!cnt) return "مرحباً، أريد الاستفسار عن المواعيد.";
     return "مرحباً، أريد حجز موعد.\n"
-      + "الخدمة: "+s[0]+"\n"
+      + (cnt>1?"الخدمات:\n":"الخدمة:\n") + list + "\n"
       + "الحلاق: "+b[0]+"\n"
       + (d?"اليوم: "+d+"\n":"")
       + (h?"الوقت: "+h+"\n":"")
       + (n?"الاسم: "+n+"\n":"")
-      + "الإجمالي: "+s[2]+" درهم · "+s[3]+" دقيقة";
+      + "الإجمالي: "+price+" درهم · "+dur+" دقيقة";
   }
+  if(!cnt) return "Hello, I would like to ask about availability.";
   return "Hello, I would like to book an appointment.\n"
-    + "Service: "+s[1]+"\n"
+    + (cnt>1?"Services:\n":"Service:\n") + list + "\n"
     + "Barber: "+b[1]+"\n"
     + (d?"Day: "+d+"\n":"")
     + (h?"Time: "+h+"\n":"")
     + (n?"Name: "+n+"\n":"")
-    + "Total: "+s[2]+" AED · "+s[3]+" min";
+    + "Total: "+price+" AED · "+dur+" min";
 }
 
 function refresh(){
   total(); slots();
-  $("send").href=link(msg());
+  const empty = sums().n===0;
+  const send=$("send");
+  send.href=link(msg());
+  send.style.opacity = empty ? ".45" : "1";
+  send.style.pointerEvents = empty ? "none" : "auto";
+  send.setAttribute("aria-disabled", empty ? "true" : "false");
   $("wa").href=link(L=="ar"?"مرحباً، أريد الاستفسار عن المواعيد.":"Hello, I would like to ask about availability.");
 }
 
@@ -437,7 +493,7 @@ function setLang(l){
 }
 
 $("lang").onclick=()=>setLang(L=="ar"?"en":"ar");
-["s","b","d","h","n"].forEach(id=>{
+["b","d","h","n"].forEach(id=>{
   $(id).addEventListener("change",refresh);
   $(id).addEventListener("input",refresh);
 });
