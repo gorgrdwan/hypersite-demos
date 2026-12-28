@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="لمسة ستوديو — نموذج صفحة حجز">
 <meta property="og:description" content="الزبونة تختار الخدمة والخبيرة والموعد، ويصلك الطلب جاهزاً على واتساب.">
-<meta property="og:image" content="https://gorgrdwan.github.io/hypersite-demos/salon/img/hero-bright.webp">
+<meta property="og:image" content="https://gorgrdwan.github.io/hypersite-demos/salon/img/hero-mirrors.webp">
 <meta property="og:url" content="https://gorgrdwan.github.io/hypersite-demos/salon/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,8 +57,8 @@ html[lang=en] .en{display:inline}
 /* ——— الواجهة ——— */
 .hero{display:block;padding:0}
 /* الصورة وحدها بلا تعتيم، والنص تحتها: يبقى الاثنان واضحين */
-.hero img{width:100%;height:clamp(280px,44vh,520px);object-fit:cover;object-position:50% 45%}
-@media(min-width:900px){.hero img{height:clamp(360px,60vh,680px);object-position:50% 62%}}
+.hero img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:60% 50%}
+@media(min-width:620px){.hero img{aspect-ratio:auto;height:clamp(340px,62vh,720px);object-position:50% 58%}}
 .hero .wrap{padding-top:24px;padding-bottom:6px}
 .kicker{
   color:var(--gold);font-weight:700;font-size:13px;
@@ -193,7 +193,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 </header>
 
 <section class="hero">
-  <img src="img/hero-bright.webp" alt="" fetchpriority="high" width="2400" height="1350">
+  <img src="img/hero-mirrors.webp" alt="" fetchpriority="high" width="2400" height="1350">
   <div class="wrap">
     <p class="kicker"><span class="ar">حجز في أقل من دقيقة</span><span class="en">Book in under a minute</span></p>
     <h1><span class="ar">إطلالتك تبدأ<br>بموعد يناسبك</span><span class="en">Your look starts<br>with a time that suits you</span></h1>
