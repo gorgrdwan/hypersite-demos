@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>موقع الصالون النسائي — مستويان</title>
+<meta name="description" content="مستويان لموقع الصالون النسائي: صفحة تراسل يصلك طلبها على واتساب، أو نظام حجز كامل بلوحة إدارة. جرّبي كلّاً منهما قبل أن تقرّري.">
+<meta name="theme-color" content="#FBF5F3">
+<link rel="canonical" href="https://gorgrdwan.github.io/hypersite-demos/salon-offer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="موقع الصالون النسائي — مستويان">
+<meta property="og:description" content="صفحة تراسل، أو نظام حجز كامل بلوحة إدارة. جرّبي الاثنين.">
+<meta property="og:image" content="https://gorgrdwan.github.io/hypersite-demos/salon-offer/hero.webp">
+<meta property="og:url" content="https://gorgrdwan.github.io/hypersite-demos/salon-offer/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#7B2D4F; --gold-soft:#B5607F;
+  --bg:#FBF5F3; --surface:#FFFFFF; --line:#EADAD7;
+  --text:#2E1A24; --muted:#765E68;
+  --dock:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--text);
+  line-height:1.7;overflow-x:hidden;
+  padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom));
+}
+img{display:block;max-width:100%}
+.en{display:none}
+html[lang=en] .ar{display:none}
+html[lang=en] .en{display:inline}
+html[lang=en] .ar-b{display:none}
+.en-b{display:none}
+html[lang=en] .en-b{display:block}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+
+/* ——— الترويسة ——— */
+.top{
+  position:sticky;top:0;z-index:40;background:rgba(251,245,243,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px}
+.brand .mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold),#B5607F);color:#fff;
+  font-size:15px;font-weight:900
+}
+.lang{
+  background:none;border:1px solid var(--line);color:var(--gold);
+  font-family:inherit;font-size:13px;font-weight:700;
+  padding:6px 13px;border-radius:999px;cursor:pointer
+}
+.lang:active{background:var(--surface)}
+
+/* ——— الواجهة ——— */
+.hero{position:relative;min-height:46vh;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* التعتيم يثقل أسفل حيث النص ويخفّ صاعداً، فتبقى الصورة ظاهرة */
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(46,16,30,.94) 0%,rgba(46,16,30,.78) 38%,rgba(46,16,30,.30) 72%,rgba(46,16,30,.08) 100%);
+}
+.hero .wrap{position:relative;z-index:2;padding-top:70px;padding-bottom:26px}
+.kick{color:#F6CBD8;font-weight:700;font-size:13.5px;letter-spacing:.3px}
+.hero h1{
+  font-size:30px;line-height:1.25;font-weight:900;margin-top:6px;color:#fff;
+  text-shadow:0 2px 20px rgba(0,0,0,.6)
+}
+.hero p{
+  color:#F5F5F5;opacity:.9;margin-top:10px;font-size:15px;
+  text-shadow:0 1px 12px rgba(0,0,0,.7)
+}
+
+/* ——— الأقسام ——— */
+section{padding:34px 0}
+h2{font-size:21px;font-weight:900}
+.sub{color:var(--muted);font-size:14px;margin-top:4px}
+
+/* ——— البطاقتان ——— */
+.tiers{display:grid;gap:16px;margin-top:20px}
+.tier{
+  border:1px solid var(--line);background:var(--surface);
+  border-radius:18px;padding:20px;position:relative
+}
+.tier.full{border-color:rgba(123,45,79,.45)}
+.tier .tag{
+  position:absolute;top:-10px;inset-inline-start:20px;
+  background:var(--gold);color:#fff;font-size:11px;font-weight:900;
+  padding:3px 10px;border-radius:7px
+}
+.tier h3{font-size:18px;font-weight:900}
+.tier .lead{color:var(--muted);font-size:13.5px;margin-top:4px;min-height:42px}
+.tier ul{list-style:none;margin-top:14px;display:grid;gap:9px}
+.tier li{display:flex;gap:9px;font-size:14px;align-items:flex-start}
+.tier li::before{content:"✓";color:var(--gold);font-weight:900;flex:none}
+.tier li.no{color:var(--muted)}
+.tier li.no::before{content:"—";color:#A58F98}
+.btn{
+  display:block;text-align:center;text-decoration:none;
+  font-family:inherit;font-weight:900;font-size:14.5px;
+  padding:13px 16px;border-radius:12px;margin-top:16px
+}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn:active{transform:scale(.99)}
+
+/* ——— جدول الفرق ——— */
+.cmp{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cmp .row{display:grid;grid-template-columns:1fr 62px 62px;align-items:center;
+  padding:11px 14px;border-top:1px solid var(--line);font-size:13.5px}
+.cmp .row:first-child{border-top:0;background:var(--surface);font-weight:900;font-size:12.5px;color:var(--muted)}
+.cmp .c{text-align:center;font-weight:900}
+.yes{color:var(--gold)}
+.no{color:#A58F98}
+
+/* ——— الشريط السفلي ——— */
+.dock{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;
+  background:rgba(251,245,243,.96);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding:10px 18px calc(10px + env(safe-area-inset-bottom));
+}
+.dock .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+.dock .btn{margin-top:0;padding:13px 16px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:26px 0 10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand"><span class="mark">✂</span>
+      <span class="ar">موقع الصالون النسائي</span><span class="en">Ladies' salon website</span>
+    </span>
+    <button class="lang" id="lang" type="button">English</button>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="hero.webp" alt="">
+  <div class="wrap">
+    <div class="kick"><span class="ar">اختاري ما يناسب صالونك</span><span class="en">Pick what fits your salon</span></div>
+    <h1><span class="ar">مستويان — جرّبيهما قبل أن تقرّري</span><span class="en">Two levels — try both before you decide</span></h1>
+    <p>
+      <span class="ar">صفحة تراسل يصلك طلبها على واتساب، أو نظام حجز كامل بلوحة إدارة. افتحيهما وجرّبي بنفسك.</span>
+      <span class="en">A messaging page that sends you the request on WhatsApp, or a full booking system with an admin panel. Open them and try for yourself.</span>
+    </p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ar">الخياران</span><span class="en">The two options</span></h2>
+    <p class="sub"><span class="ar">الفرق في ما يستطيع كلٌّ منهما فعله لصالونك.</span><span class="en">The difference is what each one can do for your salon.</span></p>
+
+    <div class="tiers">
+
+      <div class="tier">
+        <h3><span class="ar">صفحة التراسل</span><span class="en">Messaging page</span></h3>
+        <div class="lead">
+          <span class="ar">صفحة واحدة أنيقة. الزبونة تختار وتضغط، فيصلك الطلب مكتوباً على واتساب.</span>
+          <span class="en">One elegant page. The customer picks, taps, and the request reaches you written out on WhatsApp.</span>
+        </div>
+        <ul>
+          <li><span class="ar">خدماتك وأسعارك ومدّة كل خدمة</span><span class="en">Your services, prices and durations</span></li>
+          <li><span class="ar">صور الصالون وأعمال خبيراتك</span><span class="en">Photos of the salon and your stylists' work</span></li>
+          <li><span class="ar">الطلب يصل على واتساب جاهزاً</span><span class="en">The request arrives ready on WhatsApp</span></li>
+          <li><span class="ar">عربي وإنجليزي</span><span class="en">Arabic and English</span></li>
+          <li class="no"><span class="ar">لا تحفظ المواعيد — تنظّمينها بنفسك</span><span class="en">Does not store appointments — you organise them yourself</span></li>
+          <li class="no"><span class="ar">عرض الولاء يُعلَن فيها، لكن العدّ يدويّ في الصالون</span><span class="en">The loyalty offer is shown, but counting is manual at the salon</span></li>
+        </ul>
+        <a class="btn ghost" href="../salon/" target="_blank" rel="noopener">
+          <span class="ar">جرّبي صفحة التراسل</span><span class="en">Try the messaging page</span>
+        </a>
+      </div>
+
+      <div class="tier full">
+        <span class="tag"><span class="ar">الأكمل</span><span class="en">Complete</span></span>
+        <h3><span class="ar">النظام الكامل</span><span class="en">The full system</span></h3>
+        <div class="lead">
+          <span class="ar">موقع ومعه لوحة إدارة. المواعيد تُحفظ، ولا يقع موعدان على خبيرة واحدة.</span>
+          <span class="en">A website with an admin panel. Appointments are stored, and no two land on one stylist.</span>
+        </div>
+        <ul>
+          <li><span class="ar">كل ما في صفحة التراسل</span><span class="en">Everything in the messaging page</span></li>
+          <li><span class="ar">حجز حقيقي يمنع التعارض وأوقات الإجازة</span><span class="en">Real booking that blocks clashes and days off</span></li>
+          <li><span class="ar">لوحة إدارة: جدول اليوم، حضرت / لم تحضر، وزبونة حاضرة بلا موعد</span><span class="en">Admin panel: today's schedule, attended / no-show, and walk-ins</span></li>
+          <li><span class="ar">حساب لكل خبيرة ترى جدولها وحدها</span><span class="en">An account per stylist, seeing only her own schedule</span></li>
+          <li><span class="ar">عدّاد ولاء يحسب الزيارات تلقائياً ومكافأة مجانية</span><span class="en">Loyalty counted automatically, and a free reward</span></li>
+          <li><span class="ar">تذكير الزبونة قبل موعدها</span><span class="en">Reminders before the appointment</span></li>
+          <li><span class="ar">تقييم الزبونات للخدمات والخبيرات</span><span class="en">Customer ratings for services and stylists</span></li>
+          <li><span class="ar">كشف يومي: الزبونات والخدمات والمبلغ المحصّل</span><span class="en">Daily report: customers, services and takings</span></li>
+          <li><span class="ar">تغيّرين اسم الصالون وشعاره وألوانه من الإعدادات</span><span class="en">Salon name, logo and colours change from settings</span></li>
+        </ul>
+        <a class="btn gold" href="https://barber-studio.gorgrdwan.workers.dev/" target="_blank" rel="noopener">
+          <span class="ar">جرّبي النظام الكامل</span><span class="en">Try the full system</span>
+        </a>
+        <p class="sub" style="text-align:center;font-size:12.5px;margin-top:10px">
+          <span class="ar">التجربة الحيّة معروضة بهوية صالون رجالي، ونجهّزها باسم صالونك وخدماته.</span>
+          <span class="en">The live demo is shown as a men's shop; we set it up with your salon's name and services.</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="ar">الفرق في سطر</span><span class="en">The difference in a line</span></h2>
+    <div class="cmp" id="cmp"></div>
+    <p class="sub" style="margin-top:12px">
+      <span class="ar">الدفع في الصالون في الحالتين — لا بوابات دفع إلكترونية.</span>
+      <span class="en">Payment at the salon in both — no online payment gateways.</span>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <span class="ar">نماذج عرض — البيانات والصور للتجربة فقط</span>
+  <span class="en">Demos — data and photos are for illustration only</span>
+</footer>
+
+<nav class="dock">
+  <div class="wrap">
+    <a class="btn gold" id="wa" href="#" target="_blank" rel="noopener">واتساب</a>
+    <a class="btn ghost" href="tel:+971502286055"><span class="ar">اتصال</span><span class="en">Call</span></a>
+  </div>
+</nav>
+
+<script>
+var R = document.documentElement, L = "ar";
+
+/* صفوف الجدول: [البند بالعربية, بالإنجليزية, في صفحة التراسل, في النظام] */
+var ROWS = [
+  ["تراها الزبونة وتطلب", "Customer sees it and orders", 1, 1],
+  ["الموعد يُحفظ", "Appointment is stored", 0, 1],
+  ["منع تعارض المواعيد", "Clash prevention", 0, 1],
+  ["لوحة إدارة", "Admin panel", 0, 1],
+  ["حسابات الخبيرات", "Stylist accounts", 0, 1],
+  ["عدّاد ولاء يحسب تلقائياً", "Loyalty counted automatically", 0, 1],
+  ["التذكيرات", "Reminders", 0, 1],
+  ["التقييمات", "Ratings", 0, 1],
+  ["كشف يومي بالمحصّل", "Daily takings report", 0, 1]
+];
+
+function mark(on){ return on ? '<span class="yes">✓</span>' : '<span class="no">—</span>'; }
+
+function fillTable(){
+  var head = L == "ar"
+    ? '<div class="row"><div></div><div class="c">تراسل</div><div class="c">كامل</div></div>'
+    : '<div class="row"><div></div><div class="c">Page</div><div class="c">Full</div></div>';
+  var body = ROWS.map(function(r){
+    return '<div class="row"><div>' + (L == "ar" ? r[0] : r[1]) + '</div>'
+         + '<div class="c">' + mark(r[2]) + '</div>'
+         + '<div class="c">' + mark(r[3]) + '</div></div>';
+  }).join("");
+  document.getElementById("cmp").innerHTML = head + body;
+}
+
+function waLink(){
+  var msg = L == "ar"
+    ? "مرحباً، شاهدت نموذجي الصالون النسائي وأريد الاستفسار."
+    : "Hello, I saw both ladies' salon demos and would like to ask about them.";
+  return "https://wa.me/971502286055?text=" + encodeURIComponent(msg);
+}
+
+function setLang(l){
+  L = l; R.lang = l; R.dir = (l == "ar") ? "rtl" : "ltr";
+  document.getElementById("lang").textContent = (l == "ar") ? "English" : "العربية";
+  document.title = (l == "ar")
+    ? "موقع الصالون النسائي — مستويان"
+    : "Ladies' salon website — two levels";
+  document.getElementById("wa").textContent = (l == "ar") ? "واتساب" : "WhatsApp";
+  document.getElementById("wa").href = waLink();
+  fillTable();
+  try { localStorage.setItem("lg", l); } catch (e) {}
+}
+
+document.getElementById("lang").onclick = function(){ setLang(L == "ar" ? "en" : "ar"); };
+
+(function init(){
+  var l = "ar";
+  try { l = localStorage.getItem("lg") || "ar"; } catch (e) {}
+  setLang(l);
+})();
+</script>
+</body>
+</html>
