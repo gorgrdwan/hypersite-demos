@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="لمسة ستوديو — نموذج صفحة حجز">
 <meta property="og:description" content="الزبونة تختار الخدمة والخبيرة والموعد، ويصلك الطلب جاهزاً على واتساب.">
-<meta property="og:image" content="https://gorgrdwan.github.io/hypersite-demos/salon/img/hero.webp">
+<meta property="og:image" content="https://gorgrdwan.github.io/hypersite-demos/salon/img/hero-bright.webp">
 <meta property="og:url" content="https://gorgrdwan.github.io/hypersite-demos/salon/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,19 +55,17 @@ html[lang=en] .en{display:inline}
 .lang:active{background:var(--surface)}
 
 /* ——— الواجهة ——— */
-.hero{position:relative;min-height:66vh;display:flex;align-items:flex-end}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(46,16,30,.08) 0%,rgba(46,16,30,.34) 34%,rgba(46,16,30,.82) 66%,rgba(46,16,30,.94) 100%)
-}
-.hero .wrap{position:relative;z-index:2;padding-bottom:30px;padding-top:70px}
+.hero{display:block;padding:0}
+/* الصورة وحدها بلا تعتيم، والنص تحتها: يبقى الاثنان واضحين */
+.hero img{width:100%;height:clamp(280px,44vh,520px);object-fit:cover;object-position:50% 45%}
+@media(min-width:900px){.hero img{height:clamp(360px,60vh,680px);object-position:50% 62%}}
+.hero .wrap{padding-top:24px;padding-bottom:6px}
 .kicker{
-  color:#F6CBD8;font-weight:700;font-size:13px;
+  color:var(--gold);font-weight:700;font-size:13px;
   text-transform:uppercase;margin-bottom:10px
 }
-h1{font-size:clamp(28px,8.5vw,40px);font-weight:900;line-height:1.3;margin-bottom:12px;color:#fff}
-.sub{color:#F7E9ED;font-size:15.5px;margin-bottom:20px;max-width:30rem}
+h1{font-size:clamp(28px,8.5vw,40px);font-weight:900;line-height:1.3;margin-bottom:12px}
+.sub{color:var(--muted);font-size:15.5px;margin-bottom:20px;max-width:30rem}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
@@ -76,8 +74,6 @@ h1{font-size:clamp(28px,8.5vw,40px);font-weight:900;line-height:1.3;margin-botto
   background:var(--gold);color:#fff;flex:1;min-width:140px
 }
 .btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
-.hero .btn{background:#fff;color:var(--gold)}
-.hero .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 .btn:active{transform:scale(.98)}
 
 /* ——— الأقسام ——— */
@@ -116,12 +112,8 @@ h2{font-size:23px;font-weight:900;margin-bottom:6px}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 .team figure{text-align:center}
 .team img{
-  width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;
+  width:100%;height:auto;aspect-ratio:1;border-radius:14px;object-fit:cover;
   border:1px solid var(--line);margin-bottom:7px
-}
-.mono{
-  aspect-ratio:1;border-radius:14px;margin-bottom:7px;display:grid;place-items:center;
-  background:#F3DDE1;color:var(--gold);font-size:38px;font-weight:900
 }
 .team figcaption{font-size:13px;font-weight:700}
 .team small{color:var(--muted);font-size:11.5px;display:block}
@@ -201,7 +193,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 </header>
 
 <section class="hero">
-  <img src="img/hero.webp" alt="" fetchpriority="high" width="1200" height="800">
+  <img src="img/hero-bright.webp" alt="" fetchpriority="high" width="2400" height="1350">
   <div class="wrap">
     <p class="kicker"><span class="ar">حجز في أقل من دقيقة</span><span class="en">Book in under a minute</span></p>
     <h1><span class="ar">إطلالتك تبدأ<br>بموعد يناسبك</span><span class="en">Your look starts<br>with a time that suits you</span></h1>
@@ -288,17 +280,17 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
     <p class="lead"><span class="ar">اختاري من تفضّلين، أو اتركيها لنا ونعطيك أقرب موعد.</span><span class="en">Pick who you want, or let us give you the soonest slot.</span></p>
     <div class="team">
       <figure>
-        <div class="mono" aria-hidden="true">ن</div>
+        <img src="img/t1.webp" alt="" width="600" height="600" loading="lazy">
         <figcaption><span class="ar">نورة</span><span class="en">Noura</span></figcaption>
         <small><span class="ar">قص وتصفيف</span><span class="en">Cuts and styling</span></small>
       </figure>
       <figure>
-        <div class="mono" aria-hidden="true">م</div>
+        <img src="img/t2.webp" alt="" width="600" height="600" loading="lazy">
         <figcaption><span class="ar">مريم</span><span class="en">Maryam</span></figcaption>
         <small><span class="ar">صبغات وبالياج</span><span class="en">Colour and balayage</span></small>
       </figure>
       <figure>
-        <div class="mono" aria-hidden="true">ر</div>
+        <img src="img/t3.webp" alt="" width="600" height="600" loading="lazy">
         <figcaption><span class="ar">ريتا</span><span class="en">Rita</span></figcaption>
         <small><span class="ar">تسريحات مناسبات</span><span class="en">Occasion hair</span></small>
       </figure>
