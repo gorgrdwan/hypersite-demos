@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>صالون الحلاقة — نموذج صفحة حجز</title>
+<title>باربر ستوديو — نموذج صفحة حجز</title>
 <meta name="description" content="نموذج صفحة حجز لصالون حلاقة رجالي: الخدمات والأسعار والمدة، واختيار الحلاق والموعد، والطلب يصل جاهزاً على واتساب.">
 <meta name="theme-color" content="#121212">
 <link rel="canonical" href="https://gorgrdwan.github.io/hypersite-demos/barbershop/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="صالون الحلاقة — نموذج صفحة حجز">
+<meta property="og:title" content="باربر ستوديو — نموذج صفحة حجز">
 <meta property="og:description" content="الزبون يختار الخدمة والحلاق والموعد، ويصلك الطلب جاهزاً على واتساب.">
 <meta property="og:image" content="https://gorgrdwan.github.io/hypersite-demos/barbershop/img/hero.webp">
 <meta property="og:url" content="https://gorgrdwan.github.io/hypersite-demos/barbershop/">
@@ -193,7 +193,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="mark">✂</span><span class="ar">صالون الحلاقة</span><span class="en">Barber Studio</span></div>
+    <div class="brand"><span class="mark">✂</span><span class="ar">باربر ستوديو</span><span class="en">Barber Studio</span></div>
     <button class="lang" id="lang">English</button>
   </div>
 </header>
@@ -487,7 +487,7 @@ function refresh(){
 function setLang(l){
   L=l; R.lang=l; R.dir = l=="ar" ? "rtl" : "ltr";
   $("lang").textContent = l=="ar" ? "English" : "العربية";
-  document.title = l=="ar" ? "صالون الحلاقة — نموذج صفحة حجز" : "Barber Studio — booking page demo";
+  document.title = l=="ar" ? "باربر ستوديو — نموذج صفحة حجز" : "Barber Studio — booking page demo";
   fillSvc(); fillBarb(); refresh();
   try{localStorage.setItem("lg",l)}catch(e){}
 }
