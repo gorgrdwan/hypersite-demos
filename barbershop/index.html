@@ -155,7 +155,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
   border-top:1px dashed var(--line);margin-top:4px;padding-top:14px;margin-bottom:14px
 }
 .total span{color:var(--muted);font-size:13.5px}
-.total b{color:var(--gold);font-size:21px;font-weight:900}
+.total b{text-align:end;color:var(--gold);font-size:21px;font-weight:900}
 .note{color:var(--muted);font-size:12px;text-align:center;margin-top:11px;line-height:1.6}
 
 /* ——— الولاء ——— */
@@ -396,12 +396,22 @@ function fillSvc(){
     row.innerHTML=
       '<span class="box">'+(on?"✓":"")+'</span>'
       +'<span class="nm">'+s[L=="ar"?0:1]+'</span>'
-      +'<span class="pr">'+s[2]+" "+(L=="ar"?"درهم":"AED")+" · "+s[3]+" "+(L=="ar"?"د":"min")+'</span>';
+      +'<span class="pr">'+s[2]+" "+(L=="ar"?"درهم":"AED")+" · "+durText(s[3])+'</span>';
     const flip=()=>{ SEL.has(k)?SEL.delete(k):SEL.add(k); fillSvc(); refresh(); };
     row.onclick=flip;
     row.onkeydown=ev=>{ if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();flip()} };
     box.appendChild(row);
   }
+}
+
+/* المدّة للقراءة: دقائق حتى الساعة، ثم ساعات ودقائق */
+function durText(t){
+  const h=Math.floor(t/60), m=t%60;
+  if(L!="ar") return [h?h+" h":"", m?m+" min":""].filter(Boolean).join(" ");
+  const mins=m+(m>=3&&m<=10?" دقائق":" دقيقة");
+  if(!h) return mins;
+  const hrs=h==1?"ساعة":h==2?"ساعتان":h<=10?h+" ساعات":h+" ساعة";
+  return hrs+(!m?"":m==30?" ونصف":m==15?" وربع":" و"+mins);
 }
 
 /* مجموع السعر والمدّة */
@@ -437,9 +447,10 @@ function slots(){
 function total(){
   const {price,dur,n}=sums();
   if(!n){ $("tot").textContent = L=="ar" ? "اختر خدمة" : "Pick a service"; return; }
+  const t=durText(dur).replace(/ /g,"\u00a0"); /* المدّة لا تنكسر بين سطرين */
   $("tot").textContent = L=="ar"
-    ? `${price} درهم · ${dur} دقيقة`
-    : `${price} AED · ${dur} min`;
+    ? `${price}\u00a0درهم · ${t}`
+    : `${price}\u00a0AED · ${t}`;
 }
 
 function link(m){return "https://wa.me/"+N+"?text="+encodeURIComponent(m)}
@@ -457,7 +468,7 @@ function msg(){
       + (d?"اليوم: "+d+"\n":"")
       + (h?"الوقت: "+h+"\n":"")
       + (n?"الاسم: "+n+"\n":"")
-      + "الإجمالي: "+price+" درهم · "+dur+" دقيقة";
+      + "الإجمالي: "+price+" درهم · "+durText(dur);
   }
   if(!cnt) return "Hello, I would like to ask about availability.";
   return "Hello, I would like to book an appointment.\n"
@@ -466,7 +477,7 @@ function msg(){
     + (d?"Day: "+d+"\n":"")
     + (h?"Time: "+h+"\n":"")
     + (n?"Name: "+n+"\n":"")
-    + "Total: "+price+" AED · "+dur+" min";
+    + "Total: "+price+" AED · "+durText(dur);
 }
 
 function refresh(){
